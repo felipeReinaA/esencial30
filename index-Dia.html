@@ -113,11 +113,6 @@ th{font-weight:600;width:55%;color:var(--ink-2)}
 .aviso{background:var(--oro-soft);border:2px solid var(--ink);color:var(--ink);border-radius:var(--r-l);padding:24px 26px;font-weight:500}
 .aviso strong{display:block;font:700 1.5rem var(--f-display)}
 dl{margin:0}dt{font:600 1.1rem var(--f-display);margin-top:16px}dd{margin:2px 0 0;color:var(--ink-2)}
-/* testimonios */
-#testimonios{background:var(--paper)}
-blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:26px;box-shadow:var(--shadow)}
-blockquote p{margin:0 0 14px}
-blockquote footer{padding:0;background:none;color:var(--ink-2);font-size:.9rem}
 .stars{color:#E39A00;letter-spacing:2px}
 .nota{text-align:center;color:var(--ink-2);font-size:.85rem;margin-top:22px}
 /* faq */
@@ -230,7 +225,6 @@ body>footer a{margin-right:16px}
       <a href="#productos">Productos</a>
       <a href="#embalaje">Embalaje</a>
       <a href="#ingredientes-calidad">Calidad</a>
-      <a href="#testimonios">Opiniones</a>
       <a href="#faq">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -364,18 +358,6 @@ body>footer a{margin-right:16px}
   </div>
 </section>
 
-<section id="testimonios">
-  <div class="wrap">
-    <div class="head"><h2>Lo que dicen las <span class="mk">familias</span></h2></div>
-    <div class="grid">
-      <blockquote><div class="stars" aria-label="5 de 5">★★★★★</div><p>Mi hijo pide sus gomitas de Manzanilla antes de dormir. Para mí, que no tengan azúcar fue decisivo.</p><footer>Carolina M., mamá de Tomás (6 años)</footer></blockquote>
-      <blockquote><div class="stars" aria-label="5 de 5">★★★★★</div><p>Con el Multivitamínico no hay peleas a la hora de las vitaminas. Mis dos hijos lo ven como un premio.</p><footer>Andrés R., papá de Sofía y Mateo</footer></blockquote>
-      <blockquote><div class="stars" aria-label="5 de 5">★★★★★</div><p>Valoro que la etiqueta diga claro «contiene edulcorantes». Como pediatra, recomiendo leerla siempre.</p><footer>Dra. Laura P., pediatra</footer></blockquote>
-    </div>
-    <p class="nota">Testimonios de ejemplo para esta maqueta. Sustitúyelos por opiniones verificables antes de publicar.</p>
-  </div>
-</section>
-
 <section id="faq">
   <div class="wrap">
     <div class="head"><h2><span class="mk">Preguntas</span> frecuentes</h2></div>
@@ -453,7 +435,7 @@ body>footer a{margin-right:16px}
 })();
 </script>
 <script>
-(function(){var els=document.querySelectorAll('.head,.card,.pack,blockquote,.aviso,.faq-i,#ingredientes-calidad dl');
+(function(){var els=document.querySelectorAll('.head,.card,.pack,.aviso,.faq-i,#ingredientes-calidad dl');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',(i%3)*80+'ms');});
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
