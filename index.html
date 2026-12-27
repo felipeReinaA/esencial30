@@ -229,6 +229,20 @@ header{background:rgba(255,253,245,.68);-webkit-backdrop-filter:blur(18px) satur
 #hero .btn{background:#13247F;color:var(--oro);box-shadow:7px 7px 16px rgba(4,8,45,.65),-6px -6px 14px rgba(70,95,210,.28)}
 #hero .btn:hover{background:#13247F;box-shadow:9px 9px 20px rgba(4,8,45,.7),-8px -8px 18px rgba(80,105,220,.33)}
 #hero .btn:active{box-shadow:inset 5px 5px 11px rgba(4,8,45,.65),inset -5px -5px 11px rgba(70,95,210,.25)}
+/* === v2: botones destacados + parallax del fondo === */
+#productos::before,#embalaje::before{inset:-30% 0;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.btn,.card .btn,header .btn,#hero .btn,.final .btn{background:linear-gradient(145deg,#FFDB6B,#FFB800);color:#2a1d00;font-weight:700;box-shadow:8px 8px 18px rgba(176,120,0,.38),-6px -6px 14px rgba(255,255,255,.92),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:hover,.card .btn:hover,header .btn:hover,#hero .btn:hover,.final .btn:hover{background:linear-gradient(145deg,#FFE183,#FFC21F);transform:translateY(-2px);box-shadow:11px 11px 22px rgba(176,120,0,.42),-8px -8px 18px #fff,inset 0 1px 0 rgba(255,255,255,.6)}
+.btn:active,.card .btn:active,#hero .btn:active{transform:none;box-shadow:inset 5px 5px 11px rgba(176,120,0,.45),inset -4px -4px 9px rgba(255,236,170,.75)}
+.btn:focus-visible{box-shadow:8px 8px 18px rgba(176,120,0,.38),-6px -6px 14px rgba(255,255,255,.92),0 0 0 4px rgba(16,32,107,.55)}
+.card .btn{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.10)),var(--c);color:var(--ct);box-shadow:8px 8px 18px rgba(16,32,107,.30),-6px -6px 14px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.card .btn:hover{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(0,0,0,.06)),var(--c);box-shadow:11px 11px 22px rgba(16,32,107,.34),-8px -8px 18px #fff,inset 0 1px 0 rgba(255,255,255,.4)}
+.card .btn:active{box-shadow:inset 5px 5px 11px rgba(0,0,0,.30),inset -4px -4px 9px rgba(255,255,255,.35)}
+.card.pro .btn{background:linear-gradient(145deg,#FFDB6B,#FFB800);color:#2a1d00;box-shadow:8px 8px 18px rgba(176,120,0,.38),-6px -6px 14px rgba(255,255,255,.92),inset 0 1px 0 rgba(255,255,255,.55)}
+.card.pro .btn:hover{background:linear-gradient(145deg,#FFE183,#FFC21F)}
+@media(prefers-reduced-motion:reduce){#productos::before,#embalaje::before{transform:none;will-change:auto}}
+#hero .btn{box-shadow:8px 8px 18px rgba(2,6,40,.6),-5px -5px 14px rgba(255,214,90,.18),inset 0 1px 0 rgba(255,255,255,.55)}
+#hero .btn:hover{box-shadow:11px 11px 22px rgba(2,6,40,.65),-7px -7px 18px rgba(255,214,90,.26),inset 0 1px 0 rgba(255,255,255,.6)}
 @media(prefers-reduced-motion:reduce){.disc img,.cl{animation:none}.scene .fl{animation:none}html{scroll-behavior:auto}.btn,.card,.rv{transition:none}.rv{opacity:1;translate:none}}
 </style>
 </head>
@@ -470,6 +484,17 @@ document.querySelectorAll('a[data-producto]').forEach(function(a){go(a,'Hola, es
 document.querySelectorAll('a[data-wa-msg]').forEach(function(a){go(a,a.dataset.waMsg);});
 document.querySelectorAll('a[data-wa]').forEach(function(a){go(a,'Hola, estoy interesado en las gomitas Esencial Kids.');});
 })();
+</script>
+<script>
+(function(){var secs=[].slice.call(document.querySelectorAll('#productos,#embalaje'));
+if(!secs.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var tk=false;
+function upd(){tk=false;var vh=innerHeight;secs.forEach(function(s){var r=s.getBoundingClientRect();
+if(r.bottom<-200||r.top>vh+200)return;
+var max=r.height*.25,d=(r.top+r.height/2-vh/2)*-.2;
+s.style.setProperty('--py',Math.max(-max,Math.min(max,d)).toFixed(1)+'px');});}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});
+addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
