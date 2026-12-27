@@ -222,6 +222,32 @@ body>footer a{margin-right:16px}
 .pack h3{margin:6px 0 0}
 .pack p{margin:0 0 12px;color:var(--ink-2)}
 .card .btn{margin-top:auto}
+/* === diseño: glassmorphism + neumorphism + gradient mesh === */
+:root{--nm:#EDF1FB;--nm-dark:rgba(16,32,107,.20);--nm-light:rgba(255,255,255,.95)}
+header{background:rgba(255,253,245,.68);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.65);box-shadow:0 6px 28px rgba(16,32,107,.08)}
+#productos,#embalaje{position:relative;overflow:hidden;isolation:isolate;background-color:#F4F7FF}
+#productos::before,#embalaje::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+#productos::before{background:
+ radial-gradient(42% 38% at 10% 14%,rgba(120,168,255,.50),transparent 72%),
+ radial-gradient(38% 34% at 92% 10%,rgba(255,198,43,.42),transparent 72%),
+ radial-gradient(40% 36% at 50% 52%,rgba(190,165,255,.30),transparent 72%),
+ radial-gradient(44% 38% at 88% 90%,rgba(110,220,170,.46),transparent 72%),
+ radial-gradient(40% 34% at 8% 92%,rgba(255,160,200,.34),transparent 72%)}
+#embalaje::before{background:
+ radial-gradient(40% 55% at 15% 30%,rgba(255,198,43,.45),transparent 72%),
+ radial-gradient(40% 55% at 85% 70%,rgba(120,168,255,.40),transparent 72%),
+ radial-gradient(35% 45% at 60% 10%,rgba(255,170,205,.30),transparent 72%)}
+.card,.pack{-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 34px rgba(16,32,107,.12),inset 0 1px 0 rgba(255,255,255,.8)}
+.card{background:rgba(255,255,255,.45)}
+.card.man{background:rgba(230,235,250,.50)}.card.mul{background:rgba(226,244,232,.50)}.card.pro{background:rgba(255,243,204,.52)}
+.pack{background:rgba(255,255,255,.5)}
+@supports(background:color-mix(in srgb,red,blue)){.card{background:color-mix(in srgb,var(--t) 52%,transparent)}}
+.card:hover{box-shadow:0 18px 44px rgba(16,32,107,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.btn,.card .btn,header .btn,#hero .btn,.final .btn{background:var(--nm);color:var(--ink);border:0;box-shadow:7px 7px 16px var(--nm-dark),-6px -6px 14px var(--nm-light);transition:transform .25s var(--rise),box-shadow .25s,background .25s}
+.btn:hover,.card .btn:hover,header .btn:hover,#hero .btn:hover,.final .btn:hover{background:var(--nm);transform:translateY(-1px);box-shadow:9px 9px 20px rgba(16,32,107,.22),-8px -8px 18px #fff}
+.btn:active,#hero .btn:active{transform:none;box-shadow:inset 5px 5px 11px rgba(16,32,107,.20),inset -5px -5px 11px rgba(255,255,255,.9)}
+.btn:focus-visible{box-shadow:7px 7px 16px var(--nm-dark),-6px -6px 14px var(--nm-light),0 0 0 4px rgba(255,198,43,.75)}
+.pack-ic span{box-shadow:3px 3px 8px rgba(16,32,107,.18),-2px -2px 6px rgba(255,255,255,.8)}
 @media(prefers-reduced-motion:reduce){.disc img,.cl{animation:none}.scene .fl{animation:none}html{scroll-behavior:auto}.btn,.card,.rv{transition:none}.rv{opacity:1;translate:none}}
 </style>
 </head>
